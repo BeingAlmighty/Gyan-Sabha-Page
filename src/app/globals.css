@@ -1,8 +1,12 @@
+/* Basic blue theme - minimal palette */
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light theme */
+  --background: #f5f9ff; /* very light blue */
+  --foreground: #082146; /* dark navy for text */
+  --primary: #2563eb; /* primary blue (tailwind blue-600) */
+  --muted: #7b9bd1; /* used sparingly */
 }
 
 @theme inline {
@@ -14,13 +18,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #071533; /* dark navy background */
+    --foreground: #e6f0ff; /* light blue-ish text */
+    --primary: #60a5fa; /* lighter blue for accents */
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Minimal element accents using the primary blue */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+button, input[type="submit"] {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
 }
