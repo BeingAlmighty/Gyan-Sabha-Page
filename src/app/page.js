@@ -1,18 +1,15 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import Image from 'next/image';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export default function Home() {
-  const [activeSection, setActiveSection] = useState(0);
-
-  const menuItems = [
-    { label: 'संरक्षक मंडल' },
-    { label: 'स्वागत समिति' },
-    { label: 'आयोजन समिति' },
-    { label: 'प्रबंधन समिति' }
-  ];
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -75,18 +72,19 @@ export default function Home() {
       {/* Header Section */}
       <motion.header
         className="relative text-white py-8 shadow-2xl border-b-4 border-blue-300 overflow-hidden"
-        style={{ backgroundColor: '#00284C' }}
+        style={{ backgroundColor: '#1a3a5a' }}
         variants={headerVariants}
         initial="hidden"
         animate="visible"
       >
-
         <div className="absolute inset-0">
-          <img 
+          <Image 
             src="/admin.webp" 
             alt="Background" 
-            className="w-full h-full object-cover opacity-50"
+            fill
+            className="object-cover opacity-50"
             onError={(e) => { e.target.style.display = 'none'; }}
+            priority
           />
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 40, 76, 0.2)' }}></div>
         </div>
@@ -101,10 +99,13 @@ export default function Home() {
               animate="visible"
             >
               <div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 bg-white rounded-full p-2 shadow-xl">
-                <img
-                  src="https://nitdelhi.ac.in/wp-content/uploads/2025/11/NIT_Logo.jpg"
+                <Image
+                  src="/NIT_Logo.webp"
                   alt="Logo 1"
+                  width={160}
+                  height={160}
                   className="w-full h-full object-contain rounded-full"
+                  priority
                 />
               </div>
             </motion.div>
@@ -122,7 +123,7 @@ export default function Home() {
                 ज्ञान सभा 2026
               </motion.h1>
               <motion.h2
-                className="text-xl md:text-3xl lg:text-4xl font-semibold mb-3 text-blue-200"
+                className="text-xl md:text-3xl lg:text-4xl font-semibold mb-3 text-blue-300"
                 variants={itemVariants}
               >
                 "भारतीय शिक्षा : समग्र विकास"
@@ -133,7 +134,7 @@ export default function Home() {
               >
                 <p className="font-medium">दिनांक: 24-25 जनवरी 2026</p>
                 <p className="font-medium">स्थान: राष्ट्रीय प्रौद्योगिकी संस्थान</p>
-                <p className="font-semibold text-blue-200">एनआईटी दिल्ली</p>
+                <p className="font-semibold text-blue-300">एनआईटी दिल्ली</p>
               </motion.div>
             </motion.div>
 
@@ -146,10 +147,13 @@ export default function Home() {
               transition={{ delay: 0.2 }}
             >
               <div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 bg-white rounded-full p-2 shadow-xl">
-                <img
-                  src="https://nitdelhi.ac.in/wp-content/uploads/2025/11/LOGO.jpg"
+                <Image
+                  src="/LOGO.webp"
                   alt="Logo 2"
+                  width={160}
+                  height={160}
                   className="w-full h-full object-contain rounded-full"
+                  priority
                 />
               </div>
             </motion.div>
@@ -166,101 +170,75 @@ export default function Home() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.3 }}
         >
-          <div className="bg-white/95 backdrop-blur-sm shadow-xl rounded-2xl overflow-hidden max-w-4xl mx-auto">
-            <div className="space-y-1">
-              {menuItems.map((item, index) => (
-                <div key={index}>
-                  <motion.button
-                    className={`w-full px-6 py-4 font-semibold transition-all text-left flex items-center justify-between border-b border-gray-200 ${
-                      activeSection === index
-                        ? 'bg-blue-50 text-blue-900'
-                        : 'bg-white text-gray-700'
-                    }`}
-                    onClick={() => setActiveSection(activeSection === index ? -1 : index)}
-                    whileTap={{ scale: 0.98 }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.3 + index * 0.05 }}
-                  >
-                    <span className="underline decoration-2">{item.label}</span>
-                    <motion.span
-                      animate={{ rotate: activeSection === index ? 90 : 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="text-xl"
-                    >
-                      ▸
-                    </motion.span>
-                  </motion.button>
-                  
-                  <motion.div
-                    initial={false}
-                    animate={{
-                      height: activeSection === index ? 'auto' : 0,
-                      opacity: activeSection === index ? 1 : 0
-                    }}
-                    transition={{ duration: 0.25, ease: 'easeInOut' }}
-                    className="overflow-hidden bg-blue-50"
-                  >
-                    <div className="p-6 space-y-4 text-sm">
-                      {index === 0 && (
-                        <>
-                          <div>
-                            <p className="font-semibold text-gray-900">श्री चंद्रकांत बिड़ला जी,</p>
-                            <p className="text-gray-700">अध्यक्ष, शारी निकाय, एनआईटी दिल्ली</p>
-                          </div>
-                          <div className="pt-2">
-                            <p className="font-semibold text-gray-900">डॉ. अतुल कोठारी जी</p>
-                            <p className="text-gray-700">राष्ट्रीय सचिव, शिक्षा संस्कृति उत्थान न्यास, नई दिल्ली</p>
-                          </div>
-                        </>
-                      )}
-                      
-                      {index === 1 && (
-                        <>
-                          <div>
-                            <p className="font-semibold text-gray-900">प्रो. मीना पटेल</p>
-                            <p className="text-gray-700">प्रोफेसर, मानविकी विभाग</p>
-                          </div>
-                          <div className="pt-2">
-                            <p className="text-gray-700">• श्री रमेश कुमार - सहायक प्रोफेसर</p>
-                            <p className="text-gray-700">• सुश्री आरती देसाई - व्याख्याता</p>
-                            <p className="text-gray-700">• डॉ. संजय मेहता</p>
-                          </div>
-                        </>
-                      )}
-                      
-                      {index === 2 && (
-                        <>
-                          <div>
-                            <p className="font-semibold text-gray-900">डॉ. राज वर्मा</p>
-                            <p className="text-gray-700">एसोसिएट प्रोफेसर, समन्वयक</p>
-                          </div>
-                          <div className="pt-2">
-                            <p className="text-gray-700">• डॉ. नीलम सक्सेना</p>
-                            <p className="text-gray-700">• श्री दीपक शर्मा</p>
-                            <p className="text-gray-700">• सुश्री पूजा रावत</p>
-                          </div>
-                        </>
-                      )}
-                      
-                      {index === 3 && (
-                        <>
-                          <div>
-                            <p className="font-semibold text-gray-900">प्रो. सुरेश पटवर्धन</p>
-                            <p className="text-gray-700">प्रधान समन्वयक</p>
-                          </div>
-                          <div className="pt-2">
-                            <p className="text-gray-700">• श्री विनोद कुमार - वित्त अधिकारी</p>
-                            <p className="text-gray-700">• सुश्री मंजू देवी - लेखा प्रमुख</p>
-                            <p className="text-gray-700">• श्री मोहन लाल</p>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </motion.div>
-                </div>
-              ))}
-            </div>
+          <div className="bg-white/95 backdrop-blur-sm shadow-xl rounded-3xl overflow-hidden max-w-7xl mx-auto p-6">
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="item-1" className="border-b border-gray-200">
+                <AccordionTrigger className="text-lg font-semibold text-blue-700 hover:text-blue-800 hover:no-underline [&>svg]:transition-transform [&>svg]:duration-500">
+                  संरक्षक मंडल
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-700 pt-4 space-y-4" style={{ transition: 'all 500ms ease-in-out' }}>
+                  <div>
+                    <p className="font-semibold text-gray-900">श्री चंद्रकांत बिड़ला जी,</p>
+                    <p className="text-gray-700">अध्यक्ष, शारी निकाय, एनआईटी दिल्ली</p>
+                  </div>
+                  <div className="pt-2">
+                    <p className="font-semibold text-gray-900">डॉ. अतुल कोठारी जी</p>
+                    <p className="text-gray-700">राष्ट्रीय सचिव, शिक्षा संस्कृति उत्थान न्यास, नई दिल्ली</p>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-2" className="border-b border-gray-200">
+                <AccordionTrigger className="text-lg font-semibold text-blue-700 hover:text-blue-800 hover:no-underline [&>svg]:transition-transform [&>svg]:duration-500">
+                  स्वागत समिति
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-700 pt-4 space-y-4" style={{ transition: 'all 500ms ease-in-out' }}>
+                  <div>
+                    <p className="font-semibold text-gray-900">प्रो. मीना पटेल</p>
+                    <p className="text-gray-700">प्रोफेसर, मानविकी विभाग</p>
+                  </div>
+                  <div className="pt-2">
+                    <p className="text-gray-700">• श्री रमेश कुमार - सहायक प्रोफेसर</p>
+                    <p className="text-gray-700">• सुश्री आरती देसाई - व्याख्याता</p>
+                    <p className="text-gray-700">• डॉ. संजय मेहता</p>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-3" className="border-b border-gray-200">
+                <AccordionTrigger className="text-lg font-semibold text-blue-700 hover:text-blue-800 hover:no-underline [&>svg]:transition-transform [&>svg]:duration-500">
+                  आयोजन समिति
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-700 pt-4 space-y-4" style={{ transition: 'all 500ms ease-in-out' }}>
+                  <div>
+                    <p className="font-semibold text-gray-900">डॉ. राज वर्मा</p>
+                    <p className="text-gray-700">एसोसिएट प्रोफेसर, समन्वयक</p>
+                  </div>
+                  <div className="pt-2">
+                    <p className="text-gray-700">• डॉ. नीलम सक्सेना</p>
+                    <p className="text-gray-700">• श्री दीपक शर्मा</p>
+                    <p className="text-gray-700">• सुश्री पूजा रावत</p>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-4" className="border-b-0">
+                <AccordionTrigger className="text-lg font-semibold text-blue-700 hover:text-blue-800 hover:no-underline [&>svg]:transition-transform [&>svg]:duration-500">
+                  प्रबंधन समिति
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-700 pt-4 space-y-4" style={{ transition: 'all 500ms ease-in-out' }}>
+                  <div>
+                    <p className="font-semibold text-gray-900">प्रो. सुरेश पटवर्धन</p>
+                    <p className="text-gray-700">प्रधान समन्वयक</p>
+                  </div>
+                  <div className="pt-2">
+                    <p className="text-gray-700">• श्री विनोद कुमार - वित्त अधिकारी</p>
+                    <p className="text-gray-700">• सुश्री मंजू देवी - लेखा प्रमुख</p>
+                    <p className="text-gray-700">• श्री मोहन लाल</p>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </motion.div>
 
@@ -284,15 +262,15 @@ export default function Home() {
                 variants={itemVariants}
               >
                 <div className="flex items-center justify-center">
-                  <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-900 mx-6 relative">
+                  <div className="h-1 w-16 bg-blue-400 rounded-full"></div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-700 mx-6 relative">
                     ज्ञान सभा का उद्देश्य
                   </h2>
-                  <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
+                  <div className="h-1 w-16 bg-blue-400 rounded-full"></div>
                 </div>
               </motion.div>
 
-              <motion.div className="space-y-6 text-blue-900 leading-relaxed" variants={itemVariants}>
+              <motion.div className="space-y-6 text-gray-700 leading-relaxed" variants={itemVariants}>
                 <p className="text-lg text-justify">
                   भारतीय शिक्षा समग्र विकास का अर्थ है ऐसी शिक्षा जो व्यक्ति के शरीर, मन, बुद्धि, हृदय और आत्मा – सभी का
                   समुचित विकास करे। भारत की प्राचीन शिक्षा परंपरा ने सदैव इस बात पर बल दिया कि शिक्षा का लक्ष्य व्यक्ति को
@@ -342,11 +320,11 @@ export default function Home() {
                 variants={itemVariants}
               >
                 <div className="flex items-center justify-center">
-                  <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-900 mx-6 relative">
+                  <div className="h-1 w-16 bg-blue-400 rounded-full"></div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-700 mx-6 relative">
                     विषय
                   </h2>
-                  <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
+                  <div className="h-1 w-16 bg-blue-400 rounded-full"></div>
                 </div>
               </motion.div>
 
@@ -363,8 +341,8 @@ export default function Home() {
                     whileHover={{ scale: 1.05, y: -5 }}
                   >
                     <div className="flex items-start gap-3">
-                      <span className="text-3xl font-bold text-blue-600">{index + 1}</span>
-                      <p className="text-lg font-semibold text-blue-900 leading-relaxed">{topic}</p>
+                      <span className="text-3xl font-bold text-blue-500">{index + 1}</span>
+                      <p className="text-lg font-semibold text-blue-700 leading-relaxed">{topic}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -384,11 +362,11 @@ export default function Home() {
                 variants={itemVariants}
               >
                 <div className="flex items-center justify-center">
-                  <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-900 mx-6 relative">
+                  <div className="h-1 w-16 bg-blue-400 rounded-full"></div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-700 mx-6 relative">
                     उप-विषय
                   </h2>
-                  <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
+                  <div className="h-1 w-16 bg-blue-400 rounded-full"></div>
                 </div>
               </motion.div>
 
@@ -430,10 +408,11 @@ export default function Home() {
                     whileHover={{ scale: 1.05, y: -5 }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    <img
+                    <Image
                       src={item.image}
                       alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-all duration-200"></div>
                     <div className="absolute inset-0 flex items-center justify-center p-6">
@@ -459,43 +438,43 @@ export default function Home() {
                 variants={itemVariants}
               >
                 <div className="flex items-center justify-center">
-                  <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-900 mx-6 relative">
+                  <div className="h-1 w-16 bg-blue-400 rounded-full"></div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-700 mx-6 relative">
                     संपर्क सूत्र
                   </h2>
-                  <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
+                  <div className="h-1 w-16 bg-blue-400 rounded-full"></div>
                 </div>
               </motion.div>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="bg-linear-to-br from-blue-50 to-blue-100 p-6 rounded-2xl shadow-lg border-2 border-blue-200">
-                  <p className="font-semibold text-blue-900">डॉ. योगेंद्र सिंह जी</p>
-                  <p className="text-blue-600">9411879402</p>
+                  <p className="font-semibold text-blue-700">डॉ. योगेंद्र सिंह जी</p>
+                  <p className="text-blue-500">9411879402</p>
                 </div>
 
                 <div className="bg-linear-to-br from-blue-50 to-blue-100 p-6 rounded-2xl shadow-lg border-2 border-blue-200">
-                  <p className="font-semibold text-blue-900">डॉ. सुरेश शर्मा जी</p>
-                  <p className="text-blue-600">7018503299</p>
+                  <p className="font-semibold text-blue-700">डॉ. सुरेश शर्मा जी</p>
+                  <p className="text-blue-500">7018503299</p>
                 </div>
 
                 <div className="bg-linear-to-br from-blue-50 to-blue-100 p-6 rounded-2xl shadow-lg border-2 border-blue-200">
-                  <p className="font-semibold text-blue-900">प्रो. रूपेश कुमार जी</p>
-                  <p className="text-blue-600">9818901344</p>
+                  <p className="font-semibold text-blue-700">प्रो. रूपेश कुमार जी</p>
+                  <p className="text-blue-500">9818901344</p>
                 </div>
 
                 <div className="bg-linear-to-br from-blue-50 to-blue-100 p-6 rounded-2xl shadow-lg border-2 border-blue-200">
-                  <p className="font-semibold text-blue-900">डॉ. राजेश प्रसाद सिंह जी</p>
-                  <p className="text-blue-600">9910361836</p>
+                  <p className="font-semibold text-blue-700">डॉ. राजेश प्रसाद सिंह जी</p>
+                  <p className="text-blue-500">9910361836</p>
                 </div>
 
                 <div className="bg-linear-to-br from-blue-50 to-blue-100 p-6 rounded-2xl shadow-lg border-2 border-blue-200">
-                  <p className="font-semibold text-blue-900">डॉ. शैलेश एम पांडे जी</p>
-                  <p className="text-blue-600">8750111166</p>
+                  <p className="font-semibold text-blue-700">डॉ. शैलेश एम पांडे जी</p>
+                  <p className="text-blue-500">8750111166</p>
                 </div>
 
                 <div className="bg-linear-to-br from-blue-50 to-blue-100 p-6 rounded-2xl shadow-lg border-2 border-blue-200">
-                  <p className="font-semibold text-blue-900">डॉ. वी.एस. पांडेय जी</p>
-                  <p className="text-blue-600">8588848338</p>
+                  <p className="font-semibold text-blue-700">डॉ. वी.एस. पांडेय जी</p>
+                  <p className="text-blue-500">8588848338</p>
                 </div>
               </div>
             </motion.section>
@@ -512,11 +491,11 @@ export default function Home() {
                 variants={itemVariants}
               >
                 <div className="flex items-center justify-center">
-                  <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-900 mx-6 relative">
+                  <div className="h-1 w-16 bg-blue-400 rounded-full"></div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-700 mx-6 relative">
                     संपर्क जानकारी
                   </h2>
-                  <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
+                  <div className="h-1 w-16 bg-blue-400 rounded-full"></div>
                 </div>
               </motion.div>
 
@@ -530,13 +509,13 @@ export default function Home() {
                   variants={itemVariants}
                   whileHover={{ scale: 1.05, y: -5 }}
                 >
-                  <div className="w-16 h-16 bg-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <div className="w-16 h-16 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
                     <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-blue-900 mb-2">ईमेल</h3>
-                  <p className="text-blue-600 break-all no-underline"><span className="group-hover:underline">gyansabha2026@gmail.com</span></p>
+                  <h3 className="text-xl font-bold text-blue-700 mb-2">ईमेल</h3>
+                  <p className="text-blue-500 break-all no-underline"><span className="group-hover:underline">gyansabha2026@gmail.com</span></p>
                 </motion.a>
 
                 <motion.a
@@ -547,14 +526,14 @@ export default function Home() {
                   variants={itemVariants}
                   whileHover={{ scale: 1.05, y: -5 }}
                 >
-                  <div className="w-16 h-16 bg-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <div className="w-16 h-16 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
                     <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-blue-900 mb-2">कार्यक्रम स्थल</h3>
-                  <p className="text-blue-600 no-underline"><span className="group-hover:underline">मैप देखें</span></p>
+                  <h3 className="text-xl font-bold text-blue-700 mb-2">कार्यक्रम स्थल</h3>
+                  <p className="text-blue-500 no-underline"><span className="group-hover:underline">मैप देखें</span></p>
                 </motion.a>
 
                 <motion.a
@@ -565,13 +544,13 @@ export default function Home() {
                   variants={itemVariants}
                   whileHover={{ scale: 1.05, y: -5 }}
                 >
-                  <div className="w-16 h-16 bg-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <div className="w-16 h-16 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
                     <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-blue-900 mb-2">पंजीकरण</h3>
-                  <p className="text-blue-600 no-underline"><span className="group-hover:underline">फॉर्म भरें</span></p>
+                  <h3 className="text-xl font-bold text-blue-700 mb-2">पंजीकरण</h3>
+                  <p className="text-blue-500 no-underline"><span className="group-hover:underline">फॉर्म भरें</span></p>
                 </motion.a>
               </motion.div>
             </motion.section>
