@@ -66,7 +66,7 @@ function AccordionTrigger({ className, children, ...props }) {
         animate={{ rotate: isActive ? 180 : 0 }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
       >
-        <ChevronDownIcon className="size-4 shrink-0 text-black" />
+        <ChevronDownIcon className="size-4 shrink-0 text-white" />
       </motion.div>
     </motion.button>
   )
